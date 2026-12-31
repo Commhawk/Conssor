@@ -3,67 +3,18 @@
   "tasks": [
     {
       "label": "Run All",
-      "dependsOn": [
-        "Backend (Django :8000)",
-        "Landing (:3000)",
-        "Client (:3001)",
-        "Consultant (:3003)",
-        "Admin (:3004)"
-      ],
-      "dependsOrder": "parallel",
+      "type": "shell",
+      "command": "npm run dev",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
+      "isBackground": true,
       "problemMatcher": [],
       "group": { "kind": "build", "isDefault": true }
     },
     {
-      "label": "Backend (Django :8000)",
-      "type": "shell",
-      "command": "source venv/bin/activate 2>/dev/null || source .venv/bin/activate 2>/dev/null; python3 manage.py runserver 8000",
-      "options": { "cwd": "${workspaceFolder}/backend" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "group": "conssor", "panel": "dedicated" }
-    },
-    {
-      "label": "Landing (:3000)",
-      "type": "shell",
-      "command": "npm run dev -- -p 3000",
-      "options": { "cwd": "${workspaceFolder}/frontend-landing" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "group": "conssor", "panel": "dedicated" }
-    },
-    {
-      "label": "Client (:3001)",
-      "type": "shell",
-      "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/frontend-client" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "group": "conssor", "panel": "dedicated" }
-    },
-    {
-      "label": "Consultant (:3003)",
-      "type": "shell",
-      "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/frontend-consultant" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "group": "conssor", "panel": "dedicated" }
-    },
-    {
-      "label": "Admin (:3004)",
-      "type": "shell",
-      "command": "npm run dev",
-      "options": { "cwd": "${workspaceFolder}/frontend-admin" },
-      "isBackground": true,
-      "problemMatcher": [],
-      "presentation": { "group": "conssor", "panel": "dedicated" }
-    },
-    {
       "label": "Install All",
       "type": "shell",
-      "command": "for d in frontend-landing frontend-client frontend-consultant frontend-admin; do (cd \"$d\" && npm install) || exit 1; done",
-      "options": { "cwd": "${workspaceFolder}" },
+      "command": "npm install",
+      "options": { "cwd": "${workspaceFolder}/frontend" },
       "problemMatcher": []
     }
   ]
